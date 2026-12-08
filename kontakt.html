@@ -10,7 +10,7 @@
 </head>
 <body data-theme="light">
     <!-- ===== Navigation ===== -->
-    <header>
+    <header class="header-short">
         <nav class="main-nav">
             <ul class="nav-list">
                 <li><a href="index.html">Home</a></li>
@@ -20,18 +20,62 @@
             <button class="btn" id="toggle-theme" type="button">Darkmode</button>
         </nav>
         <!-- ===== Hero ===== -->
-        <div class="hero">
-            <p class="hero-subline">MEIN LIEBLINGSOBJEKT</p>
-            <h1 class="hero-title">Canon <span class="title-accent">R5</span></h1>
-            <p class="script hero-script">Dr Wahnsinn</p>
-            <div class="hero-visual">
-                <img class="hero-img" src="img/canon.png" alt="Canon R5">
-                <div class="shadow-cam"></div>
+        <div class="contact-hero">
+            <p class="hero-subline">FÜR IDEEN, FRAGEN UND GESCHICHTEN</p>
+            <div class="contact-hero-text">
+                <h1 class="hero-title">Sag Hallo.</h1>
+                <p class="script contact-hero-script">What uuuup!</p>
             </div>
         </div>
     </header>
     <main>
-
+        <section class="section-header">
+            <h2>Kontakt</h2>
+        </section>
+        <section class="contact-layout">
+            <form class="card contact-form" action="#" method="post">
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="vorname">Vorname</label>
+                        <input type="text" id="vorname" name="vorname" autocomplete="given-name" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="nachname">Nachname</label>
+                        <input type="text" id="nachname" name="nachname" autocomplete="family-name" required>
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label for="email">E-Mail</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                </div>
+                <div class="form-field">
+                    <label for="nachricht">Nachricht</label>
+                    <textarea id="nachricht" name="nachricht" rows="5" required></textarea>
+                </div>
+                <button class="btn" type="submit">Nachricht senden</button>
+            </form>
+            <aside class="contact-aside" aria-labelledby="direkt-title">
+                <h3 id="direkt-title">Lieber direkt?</h3>
+                <dl class="contact-list">
+                    <div>
+                        <dt>Name</dt>
+                        <dd>Joël Jakob</dd>
+                    </div>
+                    <div>
+                        <dt>E-Mail</dt>
+                        <dd><a href="mailto:contact@joeljakob.me">contact@joeljakob.me</a></dd>
+                    </div>
+                    <div>
+                        <dt>Zuhause</dt>
+                        <dd>3232 Ins</dd>
+                    </div>
+                    <div>
+                        <dt>Instagram</dt>
+                        <dd><a href="https://www.instagram.com/joeljakobphotography/" target="_blank" rel="noopener">@joeljakobphotography</a></dd>
+                    </div>
+                </dl>
+            </aside>
+        </section>
     </main>
     <!-- ===== Footer ===== -->
     <footer>

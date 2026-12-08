@@ -65,6 +65,10 @@ header {
     display: grid;
 }
 
+.header-short {
+    min-height: 60vh;
+}
+
 .main-nav {
     position: fixed;
     top: 10px;
@@ -103,13 +107,11 @@ header {
 
 .btn {
     padding: 0.5rem 1.25rem;
-    margin-right: 20px;
     border: 2px solid var(--color-primary);
     border-radius: 999px; /* Pillenform */
     background-color: var(--color-primary);
     color: var(--color-button-text);
     cursor: pointer;
-    justify-self: end;
     text-decoration: none;
 }
 
@@ -117,6 +119,11 @@ header {
     border: 2px solid var(--color-primary);
     background-color: var(--color-button-text);
     color: var(--color-primary);
+}
+
+#toggle-theme {
+    margin-right: 20px;
+    justify-self: end;
 }
 
 .hero-title, h2, h3 {
@@ -185,17 +192,21 @@ header {
     filter: blur(6px);
 }
 
-.about-hero {
-    align-self: center;
+.about-hero,
+.contact-hero {
+    align-self: center;                   /* vertikal im Header zentriert */
     display: grid;
-    grid-template-columns: auto auto;      /* Spalten so breit wie ihr Inhalt */
-    justify-content: center;               /* ganzer Block mittig */
-    align-items: center;
-    gap: calc(var(--hero-size) * 0.1);     /* Abstand skaliert mit */
-    padding: 6rem 1rem 3rem;
+    width: 100%;
+    max-width: var(--global-max-width);   /* gleiche Breite wie Nav und Main */
+    margin-inline: auto;
+    padding: 6rem clamp(1.5rem, 5vw, 4rem) 3rem;
 }
 
 .about-hero {
+    grid-template-columns: auto auto;     /* Spalten so breit wie ihr Inhalt */
+    justify-content: start;               /* links statt mittig */
+    align-items: center;
+    gap: calc(var(--hero-size) * 0.1);
 
     .hero-title {
     font-size: calc(var(--hero-size) * 0.6);
@@ -224,6 +235,34 @@ header {
     align-self: end;
     justify-self: end;
     translate: -2% 67%;               /* hängt unter der Fotokante */
+    rotate: -8deg;
+    font-size: calc(var(--hero-size) * 0.32);
+    white-space: nowrap;
+    z-index: 1;
+}
+
+/* Kontakt: Header */
+
+.contact-hero {
+    justify-items: start;
+
+    .hero-title {
+        font-size: calc(var(--hero-size) * 0.6); /* gleiche Grösse wie bei Über mich */
+    }
+
+    .contact-hero-text {
+        display: grid;
+    }
+
+    .contact-hero-text > * {
+        grid-area: 1 / 1;
+    }
+}
+
+.contact-hero-script {
+    align-self: end;
+    justify-self: end;
+    translate: 25% 35%;                   /* ragt rechts und unten über den Titel */
     rotate: -8deg;
     font-size: calc(var(--hero-size) * 0.32);
     white-space: nowrap;
@@ -414,6 +453,79 @@ h3 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2rem;
+}
+
+/* Kontakt: Main */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;     /* Formular | Direktkontakt */
+    gap: 4rem;
+    margin-bottom: 8rem;
+}
+
+.contact-form {
+    display: grid;
+    gap: 1.25rem;
+    padding: 45px 30px;
+
+    .btn {
+        justify-self: start;              /* Button nicht auf volle Breite strecken */
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .form-field {
+        display: grid;
+        gap: 0.5rem;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--color-form-border);
+        border-radius: 0.5rem;
+        background-color: var(--color-form);
+        color: var(--color-text);
+        font-size: 0.9rem;
+    }
+
+    textarea {
+        resize: vertical;                 /* nur in der Höhe vergrösserbar */
+    }
+
+    input:focus-visible,
+    textarea:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}
+
+.contact-list {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+
+    dt {
+        font-weight: 700;
+    }
+
+    dd {
+        font-size: 0.8rem;
+    }
+
+    a {
+        color: var(--color-text);
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: var(--color-primary);
+    }
 }
 
 /* Footer */
