@@ -46,6 +46,14 @@
     --box-shadow: 0 4px 24px rgb(16 43 58 / 0.02);
 }
 
+[data-theme="dark"] {
+    --color-text: #FFFFFF;
+    --color-bg: #101E26;
+    --color-box: #132B38;
+    --color-form: #1D4053;
+    --color-form-border: #102B3A;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -56,6 +64,7 @@
 body {
     min-height: 100vh;
     background: linear-gradient(to bottom right, var(--color-bg) 0%, var(--color-box) 100%);
+    color: var(--color-text);
 }
 
 /* Header */
@@ -193,7 +202,7 @@ header {
 }
 
 .about-hero,
-.contact-hero {
+.contact-hero, .legal-hero {
     align-self: center;                   /* vertikal im Header zentriert */
     display: grid;
     width: 100%;
@@ -267,6 +276,16 @@ header {
     font-size: calc(var(--hero-size) * 0.32);
     white-space: nowrap;
     z-index: 1;
+}
+
+/* Impressum: Header */
+
+.legal-hero {
+    justify-items: start;
+
+    .hero-title {
+        font-size: calc(var(--hero-size) * 0.6);
+    }
 }
 
 /* Body */
@@ -455,7 +474,7 @@ h3 {
     gap: 2rem;
 }
 
-/* Kontakt: Main */
+/* Kontakt */
 .contact-layout {
     display: grid;
     grid-template-columns: 2fr 1fr;     /* Formular | Direktkontakt */
@@ -521,6 +540,34 @@ h3 {
     a {
         color: var(--color-text);
         text-decoration: none;
+    }
+
+    a:hover {
+        color: var(--color-primary);
+    }
+}
+
+/* Impressum */
+
+.legal-content {
+    margin-bottom: 8rem;
+}
+
+.legal-list {
+    display: grid;
+    gap: 1.25rem;
+
+    dt {
+        font-weight: 700;
+    }
+
+    a {
+        color: var(--color-text);
+        text-decoration: none;
+    }
+
+    #underline {
+        text-decoration: underline;
     }
 
     a:hover {
