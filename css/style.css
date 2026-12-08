@@ -1,4 +1,4 @@
-/* ===== Outfit ===== */
+/* Outfit */
 @font-face {
     font-family: "Outfit";
     src: url("../fonts/Outfit-Regular.woff2") format("woff2");
@@ -19,7 +19,7 @@
     src: url("../fonts/Outfit-Black.woff2") format("woff2");
     font-weight: 900;
 }
-/* ===== Caveat ===== */
+/* Caveat */
 @font-face {
     font-family: "Caveat";
     src: url("../fonts/Caveat-Regular.woff2") format("woff2");
@@ -30,9 +30,11 @@
     src: url("../fonts/Caveat-Bold.woff2") format("woff2");
     font-weight: 700;
 }
+
 :root {
     --font-main: "Outfit", sans-serif;
     --font-script: "Caveat", cursive;
+
     --color-primary: #C74A4C;
     --color-secondary: #91D34A;
     --color-text: #102B3A;
@@ -41,9 +43,22 @@
     --color-button-text: #FFFFFF;
     --color-form: #F7F7F7;
     --color-form-border: #DEDEDE;
+
     --global-max-width: 80vw;
     --hero-size: clamp(5rem, 15vw, 11rem);
     --box-shadow: 0 4px 24px rgb(16 43 58 / 0.02);
+
+    /* Abstands-System (Basis 16px) */
+    --space-2xs: 0.25rem;  /*   4px  Feinkorrekturen (Icon) */
+    --space-xs:  0.5rem;   /*   8px  eng: Label–Feld, Elemente in einer Karte */
+    --space-s:   1rem;     /*  16px  Listenpunkte, Nav, Footer-Links */
+    --space-m:   1.5rem;   /*  24px  Formularfelder, Kontakt- und Impressumsliste */
+    --space-l:   2rem;     /*  32px  Karte zu Karte, Titel zu Inhalt, Kartenpadding seitlich */
+    --space-xl:  3rem;     /*  48px  Kartenpadding oben/unten, grössere Blöcke */
+    --space-2xl: 4rem;     /*  64px  Spalten nebeneinander (Text | Bild) */
+    --space-3xl: 6rem;     /*  96px  Section zu Section */
+    --space-4xl: 10rem;     /*  96px  Section zu Section */
+
 }
 
 [data-theme="dark"] {
@@ -90,7 +105,7 @@ header {
 
 .main-nav {
     position: fixed;
-    top: 0.625rem;
+    top: var(--space-s);
     left: 0;
     right: 0;
     z-index: 100;
@@ -108,17 +123,16 @@ header {
 .nav-list {
     grid-column: 2;
     display: flex;
-    gap: 2.5rem;
+    gap: var(--space-l);
     list-style: none;
-    padding: 1.25rem 0;
+    padding: var(--space-m) 0;
 
     a {
         font-weight: 500;
     }
 
-    a:hover, a[aria-current="page"] {
+    a[aria-current="page"] {
         color: var(--color-primary);
-
     }
 }
 
@@ -138,7 +152,7 @@ header {
 }
 
 #toggle-theme {
-    margin-right: 1.25rem;
+    margin-right: var(--space-s);
     justify-self: end;
 }
 
@@ -146,16 +160,18 @@ header {
     font-weight: 900;
 }
 
+/* Hero Startseite */
+
 .hero {
     display: grid;
     justify-items: center;
     align-content: center;
-    padding-top: 10rem;
+    padding-top: var(--space-4xl);
 }
 
 .hero-subline {
-    margin-bottom: 0.5rem;
-    font-size: 0.75rem;
+    margin-bottom: var(--space-xs);
+    font-size: 0.9rem;
     font-weight: 700;
     letter-spacing: 0.3em;
 }
@@ -173,9 +189,10 @@ header {
     font-family: var(--font-script);
     font-weight: 700;
     color: var(--color-secondary);
-    font-size: 3.5rem;
+    font-size: 3rem;
 }
 
+/* Kinder liegen übereinander in derselben Grid-Zelle */
 .stack {
     display: grid;
 }
@@ -184,6 +201,7 @@ header {
     grid-area: 1 / 1;
 }
 
+/* Schreibschrift, die unten rechts über einem Element hängt */
 .script-tag {
     align-self: end;
     justify-self: end;
@@ -222,25 +240,26 @@ header {
     filter: blur(6px);
 }
 
-.about-hero,
-.page-hero {
+/* Hero Unterseiten (Über mich, Kontakt, Impressum) */
+
+.about-hero, .page-hero {
     align-self: center;                   /* vertikal im Header zentriert */
     display: grid;
     width: 100%;
     max-width: var(--global-max-width);   /* gleiche Breite wie Nav und Main */
     margin-inline: auto;
-    padding: 6rem clamp(1.5rem, 5vw, 4rem) 3rem;
+    padding: var(--space-3xl) clamp(var(--space-m), 5vw, var(--space-2xl)) var(--space-xl);
+}
+
+.about-hero .hero-title, .page-hero .hero-title {
+    font-size: calc(var(--hero-size) * 0.6);
 }
 
 .about-hero {
     grid-template-columns: auto auto;     /* Spalten so breit wie ihr Inhalt */
     justify-content: center;
     align-items: center;
-    gap: calc(var(--hero-size) * 0.1);
-
-    .hero-title {
-    font-size: calc(var(--hero-size) * 0.6);
-    }
+    gap: calc(var(--hero-size) * 0.1);    /* skaliert bewusst mit dem Titel */
 }
 
 .about-hero-photo {
@@ -256,25 +275,20 @@ header {
     }
 }
 
-/* Kontakt & Impressum: Header */
-
 .page-hero {
     justify-items: start;
-
-    .hero-title {
-        font-size: calc(var(--hero-size) * 0.6); /* gleiche Grösse wie bei Über mich */
-    }
 }
 
 .contact-hero-script {
     translate: 25% 35%;                   /* ragt rechts und unten über den Titel */
 }
 
-/* Body */
+/* ===== Main ===== */
 
 main {
     max-width: var(--global-max-width);
     margin: 0 auto;
+    padding-bottom: var(--space-3xl);     /* Abstand der letzten Section zum Footer */
 }
 
 p, .spec-list, dt, dd {
@@ -288,60 +302,60 @@ h3 {
 .card {
     background-color: var(--color-box);
     border-radius: 1rem;
-    padding: 2.8125rem 1.875rem;
+    padding: var(--space-xl) var(--space-l);
     box-shadow: var(--box-shadow);
 }
 
 .section-header {
-    margin-top: 6.25rem;
-    margin-bottom: 1.875rem;
+    margin-top: var(--space-3xl);         /* Section zu Section */
+    margin-bottom: var(--space-l);        /* Titel zu Inhalt */
 
     h2 {
         font-size: 3rem;
     }
 
     .script {
+        padding-top: var(--space-xs);
         translate: 0 -27%;
         rotate: -6deg;
         transform-origin: left center;
     }
 }
 
-/* Specs Section */
+/* ===== Specs ===== */
 
 .specs-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr)); /* So ist es automatisch responsice mit "grid-template-columns: 1fr 1fr 1fr 1fr;" nicht */
-    gap: 2rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-l);
 }
 
 .specs-card, .value-card {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--space-xs);
 }
 
 .spec-icon, .value-icon {
     width: 1.5rem;
-    height: 1.5rem;
-    margin-bottom: 0.25rem;
+    margin-bottom: var(--space-2xs);
 }
 
 .specs-wrapper {
-    margin-top: 2rem;
+    margin-top: var(--space-l);           /* gleich wie der Abstand zwischen den Karten */
 }
 
 .specs-card-big {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1rem;
+    gap: var(--space-l);
 }
 
 .spec-list {
-    padding-top: 1.875rem;
+    padding-top: var(--space-l);
     display: grid;
     grid-template-columns: max-content 1fr;   /* Spalte 1 = so breit wie der längste Begriff */
-    gap: 0.5rem 2rem;
+    gap: var(--space-xs) var(--space-l);
 }
 
 .spec-row {
@@ -354,25 +368,18 @@ h3 {
     }
 }
 
-/* Ref Section */
-
-.section-header {
-    .script {
-        padding-top: 0.5rem;
-    }
-}
+/* ===== Referenzen ===== */
 
 .ref-wrapper {
     display: grid;
-    gap: 8rem;
-    margin-bottom: 8rem;
+    gap: var(--space-3xl);
 }
 
 .ref {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 4rem;
+    gap: var(--space-2xl);
 }
 
 /* Jede zweite Referenz ist gespiegelt */
@@ -381,10 +388,10 @@ h3 {
 }
 
 .ref-card {
-    padding: 45px 100px 45px 30px;
     display: flex;
     flex-direction: column;
-    gap: 3rem;
+    gap: var(--space-xl);
+    padding-right: var(--space-3xl);
 
     h3 {
         font-size: 3rem;
@@ -398,7 +405,6 @@ h3 {
     font-weight: 500;
 }
 
-
 .polaroid {
     max-width: 80%;
     object-fit: cover;
@@ -409,7 +415,7 @@ h3 {
 .ref-gallery {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));  /* beide Spalten exakt gleich breit */
-    width: 100%;                           /* feste Bezugsgrösse, max. 32rem */
+    width: 100%;
     justify-self: center;
 
     .polaroid:nth-child(1) {
@@ -439,34 +445,34 @@ h3 {
     grid-column: 2;
     justify-self: right;
     white-space: nowrap;
-    margin-top: -4.5rem;
+    translate: -41% -81%;
     rotate: -6deg;
 }
 
 /* Über mich */
+
 .about-section {
     display: grid;
-    gap: 2rem;
-    margin-bottom: 8rem;
+    gap: var(--space-l);
 }
 
 .value-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2rem;
+    gap: var(--space-l);
 }
 
 /* Kontakt */
+
 .contact-layout {
     display: grid;
-    grid-template-columns: 2fr 1fr;     /* Formular | Direktkontakt */
-    gap: 4rem;
-    margin-bottom: 8rem;
+    grid-template-columns: 2fr 1fr;       /* Formular | Direktkontakt */
+    gap: var(--space-2xl);
 }
 
 .contact-form {
     display: grid;
-    gap: 1.25rem;
+    gap: var(--space-m);
 
     .btn {
         justify-self: start;              /* Button nicht auf volle Breite strecken */
@@ -475,16 +481,15 @@ h3 {
     .form-row {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.25rem;
+        gap: var(--space-m);
     }
 
     .form-field {
         display: grid;
-        gap: 0.5rem;
+        gap: var(--space-xs);
     }
 
-    input,
-    textarea {
+    input, textarea {
         width: 100%;
         padding: 0.75rem 1rem;
         border: 1px solid var(--color-form-border);
@@ -498,82 +503,62 @@ h3 {
         resize: vertical;                 /* nur in der Höhe vergrösserbar */
     }
 
-    input:focus-visible,
-    textarea:focus-visible {
-        outline: 2px solid var(--color-primary);
-        outline-offset: 2px;
+    input:focus-visible, textarea:focus-visible {
+        outline: 1px solid var(--color-primary);
+        outline-offset: 1px;
     }
 }
 
 .contact-list {
     display: grid;
-    gap: 1.25rem;
-    margin-top: 1.25rem;
+    gap: var(--space-m);
+    margin-top: var(--space-m);
 
     dt {
         font-weight: 700;
     }
 
     dd {
-        font-size: 0.8rem;
+        font-size: 0.9rem;
     }
-
 }
 
 /* Impressum */
 
-.legal-content {
-    margin-bottom: 8rem;
-}
-
 .legal-list {
     display: grid;
-    gap: 1.25rem;
+    gap: var(--space-m);
 
     dt {
         font-weight: 700;
     }
 
-    dd {
-        a {
-            text-decoration: underline;
-        }
+    dd a {
+        text-decoration: underline;
     }
-
 }
 
 /* Footer */
 
 footer {
     max-width: var(--global-max-width);
-    margin: 0 auto 2rem;
+    margin: 0 auto var(--space-s);
 }
 
 .footer-card {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: start;
-    padding: 1.875rem;
+    padding: var(--space-l);
 }
 
 .footer-nav {
-
     ul {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
     }
-
-}
-
-.footer-legal {
-    color: var(--color-text);
-    text-decoration: none;
-}
-
-.footer-legal:hover {
-    color: var(--color-primary);
 }
 
 .footer-cta {
@@ -585,17 +570,15 @@ footer {
     h2 {
         font-size: 3rem;
         line-height: 0.9;
-        margin-bottom: 1.875rem;
+        margin-bottom: var(--space-l);
     }
 }
 
 .footer-social {
     justify-self: end;
     display: flex;
-    gap: 0.6rem;
+    gap: var(--space-xs);
     align-items: center;
-    color: var(--color-text);
-    text-decoration: none;
 }
 
 .social-icon {
@@ -607,11 +590,13 @@ footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 1.875rem;
-    padding-top: 0.9375rem;
+    margin-top: var(--space-l);
+    padding-top: var(--space-s);
     border-top: 1px solid color-mix(in srgb, var(--color-text) 20%, transparent);
-    font-size: 0.75rem;
+    font-size: 0.9;rem
 }
+
+/* ===== Responsive ===== */
 
 @media (max-width: 1120px) {
     .specs-grid {
@@ -620,11 +605,11 @@ footer {
 
     .ref {
         grid-template-columns: 1fr;
-        gap: 3rem;
+        gap: var(--space-xl);
     }
 
     .ref:nth-child(even) .ref-card {
-        order: 0;                    /* auf dem Handy immer Text zuerst */
+        order: 0;                         /* Text immer zuerst */
     }
 
     .ref-gallery {
