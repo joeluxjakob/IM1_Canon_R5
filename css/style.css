@@ -147,13 +147,19 @@ header {
 }
 
 .btn:hover {
-    background-color: var(--color-button-text);
+    background-color: transparent;
     color: var(--color-primary);
 }
 
 #toggle-theme {
     margin-right: var(--space-s);
     justify-self: end;
+}
+
+.toggle-icon {
+    display: none;                    /* auf dem Desktop nur Text */
+    width: 1.25rem;
+    height: 1.25rem;
 }
 
 .hero-title, h2, h3 {
@@ -312,6 +318,7 @@ h3 {
 
     h2 {
         font-size: 3rem;
+        line-height: 0.9;
     }
 
     .script {
@@ -600,7 +607,7 @@ footer {
 
 @media (max-width: 1120px) {
     .specs-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 Karten pro Zeile */
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .ref {
@@ -609,7 +616,7 @@ footer {
     }
 
     .ref:nth-child(even) .ref-card {
-        order: 0;                         /* Text immer zuerst */
+        order: 0;
     }
 
     .ref-gallery {
@@ -621,9 +628,9 @@ footer {
     }
 
     .value-card:last-child {
-        grid-column: 1 / -1;                          /* nimmt die ganze Zeile ein … */
-        justify-self: center;                         /* … steht darin mittig … */
-        width: calc((100% - var(--space-l)) / 2);     /* … und ist so breit wie eine Spalte */
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc((100% - var(--space-l)) / 2);
     }
 
     .footer-card {
@@ -635,47 +642,85 @@ footer {
         row-gap: var(--space-l);
     }
 
-    .footer-cta    { grid-area: cta; }
-    .footer-nav    { grid-area: nav; }
-    .footer-social { grid-area: social; }
-    .footer-bottom { grid-area: bottom; }
+    .footer-cta {
+        grid-area: cta;
+    }
+
+    .footer-nav {
+        grid-area: nav;
+    }
+
+    .footer-social {
+        grid-area: social;
+    }
+
+    .footer-bottom {
+        grid-area: bottom;
+    }
 }
 
 @media (max-width: 800px) {
+    .toggle-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    #toggle-theme {
+        display: grid;
+        place-items: center;
+        padding: var(--space-xs);
+    }
+
+    .icon-moon {
+        display: block;
+    }
+
+    [data-theme="dark"] .icon-moon {
+        display: none;
+    }
+
+    [data-theme="dark"] .icon-sun {
+        display: block;
+    }
+
     .specs-card-big {
         grid-template-columns: 1fr;
     }
 
     .about-hero {
-        grid-template-columns: 1fr;       /* eine Spalte statt zwei */
+        grid-template-columns: 1fr;
         justify-items: center;
         gap: var(--space-xl);
     }
 
     .about-hero-photo {
-        width: min(80%, 22rem);           /* Foto nicht breiter als 22rem */
+        width: min(80%, 22rem);
         justify-self: center;
     }
 
     .value-grid {
-        grid-template-columns: 1fr;       /* Karten untereinander */
+        grid-template-columns: 1fr;
     }
 
     .value-card:last-child {
-        grid-column: auto;                            /* zurück zum Normalfall */
+        grid-column: auto;
         justify-self: stretch;
         width: auto;
     }
 
     .contact-layout {
-        grid-template-columns: 1fr;       /* Formular und Aside untereinander */
+        grid-template-columns: 1fr;
         gap: var(--space-xl);
     }
 }
 
 @media (max-width: 640px) {
     :root {
-        --global-max-width: calc(100% - 2rem);   /* nur je 1rem Rand */
+        --global-max-width: calc(100% - 2rem);
     }
 
     .specs-grid {
@@ -688,7 +733,7 @@ footer {
 
     .contact-form {
         .form-row {
-        grid-template-columns: 1fr; /* Vorname und Nachname untereinander */
+        grid-template-columns: 1fr;
         }
     }
 
@@ -709,7 +754,7 @@ footer {
 
     .footer-nav {
         ul {
-        flex-direction: row;           /* Links nebeneinander statt untereinander */
+        flex-direction: row;
         gap: var(--space-l);
         }
     }
@@ -719,9 +764,26 @@ footer {
     }
 
     .footer-bottom {
-        justify-self: stretch;         /* Linie bleibt über die ganze Breite */
+        justify-self: stretch;
         flex-direction: column;
         gap: var(--space-xs);
-        margin-top: 0;                 /* row-gap übernimmt den Abstand */
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 440px) {
+    .main-nav {
+        grid-template-columns: 1fr auto;
+        padding: 0 1rem 0 1rem;
+    }
+
+    .nav-list {
+        grid-column: 1;
+        padding-left: var(--space-s);
+        gap: var(--space-s);
+    }
+
+    #toggle-theme {
+        grid-column: 2;
     }
 }
