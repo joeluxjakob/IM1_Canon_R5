@@ -59,6 +59,9 @@
     --space-3xl: 6rem;     /*  96px  Section zu Section */
     --space-4xl: 10rem;     /*  96px  Section zu Section */
 
+    /* Bewegung */
+    --duration: 0.5s;
+    --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
 [data-theme="dark"] {
@@ -85,7 +88,7 @@ body {
 a {
     color: var(--color-text);
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color var(--duration) var(--ease);
 }
 
 a:hover {
@@ -144,11 +147,17 @@ header {
     color: var(--color-button-text);
     cursor: pointer;
     text-decoration: none;
+    transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease), translate var(--duration) var(--ease);
 }
 
 .btn:hover {
     background-color: transparent;
     color: var(--color-primary);
+    translate: 0 -2px;
+}
+
+.btn:active {
+    translate: 0 0;
 }
 
 #toggle-theme {
@@ -157,9 +166,16 @@ header {
 }
 
 .toggle-icon {
-    display: none;                    /* auf dem Desktop nur Text */
+    display: none;
     width: 1.25rem;
     height: 1.25rem;
+    transition: rotate var(--duration) var(--ease);
+}
+
+#toggle-theme:hover {
+    .toggle-icon {
+    rotate: 10deg;
+    }
 }
 
 .hero-title, h2, h3 {
@@ -236,6 +252,12 @@ header {
 .hero-img {
     width: calc(var(--hero-size) * 2.95);
     height: auto;
+    transition: rotate var(--duration) var(--ease), scale var(--duration) var(--ease);
+}
+
+.hero-img:hover {
+    rotate: -2deg;
+    scale: 1.02;
 }
 
 .shadow-cam {
@@ -274,6 +296,12 @@ header {
     .polaroid {
         max-width: 90%;
         rotate: 4deg;
+    }
+
+    .polaroid:hover {
+        rotate: 2deg;
+        scale: 1.02;
+        box-shadow: 0 12px 32px rgb(16 43 58 / 0.15);
     }
 
     figcaption {
@@ -417,6 +445,7 @@ h3 {
     object-fit: cover;
     border: 10px solid white;
     box-shadow: var(--box-shadow);
+    transition: rotate var(--duration) var(--ease), scale var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
 }
 
 .ref-gallery {
@@ -444,7 +473,12 @@ h3 {
     .polaroid:nth-child(4) {
         rotate: 3deg;
         translate: -18% -14%;
-        z-index: -1;
+    }
+
+    .polaroid:hover {
+        rotate: 2deg;
+        scale: 1.02;
+        box-shadow: 0 12px 32px rgb(16 43 58 / 0.15);
     }
 }
 
@@ -504,6 +538,7 @@ h3 {
         background-color: var(--color-form);
         color: var(--color-text);
         font-size: 0.9rem;
+        transition: border-color var(--duration) var(--ease);
     }
 
     textarea {
@@ -513,6 +548,7 @@ h3 {
     input:focus-visible, textarea:focus-visible {
         outline: 1px solid var(--color-primary);
         outline-offset: 1px;
+        border-color: var(--color-primary);
     }
 }
 
@@ -785,5 +821,11 @@ footer {
 
     #toggle-theme {
         grid-column: 2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
     }
 }
