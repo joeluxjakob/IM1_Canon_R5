@@ -568,7 +568,7 @@ footer {
     text-align: center;
 
     h2 {
-        font-size: 3rem;
+        font-size: clamp(2rem, 6vw, 3rem);
         line-height: 0.9;
         margin-bottom: var(--space-l);
     }
@@ -593,7 +593,7 @@ footer {
     margin-top: var(--space-l);
     padding-top: var(--space-s);
     border-top: 1px solid color-mix(in srgb, var(--color-text) 20%, transparent);
-    font-size: 0.9;rem
+    font-size: 0.9rem;
 }
 
 /* ===== Responsive ===== */
@@ -615,6 +615,20 @@ footer {
     .ref-gallery {
         width: 70%;
     }
+
+    .footer-card {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "cta    cta"
+            "nav    social"
+            "bottom bottom";
+        row-gap: var(--space-l);
+    }
+
+    .footer-cta    { grid-area: cta; }
+    .footer-nav    { grid-area: nav; }
+    .footer-social { grid-area: social; }
+    .footer-bottom { grid-area: bottom; }
 }
 
 @media (max-width: 800px) {
@@ -624,11 +638,44 @@ footer {
 }
 
 @media (max-width: 640px) {
+    :root {
+        --global-max-width: calc(100% - 2rem);   /* nur je 1rem Rand */
+    }
+
     .specs-grid {
         grid-template-columns: 1fr;
     }
 
     .ref-gallery {
         width: 100%;
+    }
+
+    .footer-card {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "cta"
+            "nav"
+            "social"
+            "bottom";
+        justify-items: center;
+        text-align: center;
+    }
+
+    .footer-nav {
+        ul {
+        flex-direction: row;           /* Links nebeneinander statt untereinander */
+        gap: var(--space-l);
+        }
+    }
+
+    .footer-social {
+        justify-self: center;
+    }
+
+    .footer-bottom {
+        justify-self: stretch;         /* Linie bleibt über die ganze Breite */
+        flex-direction: column;
+        gap: var(--space-xs);
+        margin-top: 0;                 /* row-gap übernimmt den Abstand */
     }
 }
