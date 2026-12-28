@@ -666,6 +666,11 @@ footer {
         justify-self: stretch;
         width: auto;
     }
+
+    .contact-layout {
+        grid-template-columns: 1fr;       /* Formular und Aside untereinander */
+        gap: var(--space-xl);
+    }
 }
 
 @media (max-width: 640px) {
@@ -679,6 +684,16 @@ footer {
 
     .ref-gallery {
         width: 100%;
+    }
+
+    .contact-form {
+        .form-row {
+        grid-template-columns: 1fr; /* Vorname und Nachname untereinander */
+        }
+    }
+
+    .contact-aside {
+        padding-left: 2.5rem;
     }
 
     .footer-card {
