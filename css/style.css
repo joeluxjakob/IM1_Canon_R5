@@ -99,11 +99,13 @@ a:hover {
 
 header {
     min-height: 100vh;
+    min-height: 100svh;
     display: grid;
 }
 
 .header-short {
     min-height: 60vh;
+    min-height: 60svh;
 }
 
 .main-nav {
@@ -189,6 +191,7 @@ header {
     justify-items: center;
     align-content: center;
     padding-top: var(--space-4xl);
+    padding-bottom: var(--space-l);
 }
 
 .hero-subline {
