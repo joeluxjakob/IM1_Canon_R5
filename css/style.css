@@ -616,6 +616,16 @@ footer {
         width: 70%;
     }
 
+    .value-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .value-card:last-child {
+        grid-column: 1 / -1;                          /* nimmt die ganze Zeile ein … */
+        justify-self: center;                         /* … steht darin mittig … */
+        width: calc((100% - var(--space-l)) / 2);     /* … und ist so breit wie eine Spalte */
+    }
+
     .footer-card {
         grid-template-columns: 1fr 1fr;
         grid-template-areas:
@@ -634,6 +644,27 @@ footer {
 @media (max-width: 800px) {
     .specs-card-big {
         grid-template-columns: 1fr;
+    }
+
+    .about-hero {
+        grid-template-columns: 1fr;       /* eine Spalte statt zwei */
+        justify-items: center;
+        gap: var(--space-xl);
+    }
+
+    .about-hero-photo {
+        width: min(80%, 22rem);           /* Foto nicht breiter als 22rem */
+        justify-self: center;
+    }
+
+    .value-grid {
+        grid-template-columns: 1fr;       /* Karten untereinander */
+    }
+
+    .value-card:last-child {
+        grid-column: auto;                            /* zurück zum Normalfall */
+        justify-self: stretch;
+        width: auto;
     }
 }
 
